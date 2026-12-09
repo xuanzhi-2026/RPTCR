@@ -1,0 +1,26 @@
+{
+  "n": 512,
+  "compared_full_token_ids": true,
+  "TF_CPU_vs_ORT_CUDA_mismatch_indices": {
+    "native": [
+      231,
+      363,
+      159
+    ],
+    "reference": [
+      231,
+      363,
+      159
+    ],
+    "optimized": [
+      231,
+      363,
+      159
+    ]
+  },
+  "through_first_EOS_mismatch_counts": {
+    "native": 0,
+    "reference": 0,
+    "optimized": 0
+  }
+}

@@ -6,7 +6,7 @@ RPTCR revises a recognizer's final prediction without additional training. It ve
 
 This repository contains the revision code used with MDiff4STR and PIMNet, their experiment settings, and unit tests. The code takes a recognizer's terminal state as input; the model, checkpoint, and image-to-text runner are supplied separately.
 
-[MDiff4STR guide](docs/mdiff4str.md) · [PIMNet guide](docs/pimnet.md) · [Evaluation notes](docs/evaluation.md)
+[MDiff4STR guide](docs/mdiff4str.md) · [PIMNet guide](docs/pimnet.md) · [Evaluation notes](docs/evaluation.md) · [Benchmarks and logs](benchmarks/README.md)
 
 ## Method
 
@@ -58,6 +58,16 @@ Native decoding is followed by the additional verification views below:
 
 The JSON files in [configs](configs) describe these settings; the Python modules use matching constants rather than loading the files at runtime. Keep the recognizer's weights, preprocessing, vocabulary, and decoding settings fixed when comparing native and revised outputs. See [evaluation notes](docs/evaluation.md) for comparison details and token handling.
 
+## Benchmarks and logs
+
+End-to-end single-image latency (`BS=1, FP32`, 512 WordArt images on an RTX 5090, compressed bytes in RAM to decoded word), TensorFlow-to-ONNX parity records, and full 14-benchmark (`419,314`-image) fixed-candidate acceptance scripts and JSON/CSV logs are in [benchmarks](benchmarks/README.md):
+
+- **MDiff4STR (PyTorch CUDA):** native `T=5` `7.79 / 11.52 ms` (mean / P95); batched 4-view RPTCR `9.76 / 13.48 ms` (`+25.2%`); native `T+K=9` `10.50 / 16.43 ms` (`+34.7%`).
+- **PIMNet (ONNX Runtime CUDA port of the TensorFlow pipeline, `512/512` matching decoded words):** native `T=5` `9.23 / 11.83 ms`; batched 5-view RPTCR `10.47 / 13.08 ms` (`+13.4%`), with outputs identical to the sequential 5-view loop (`13.48 / 16.09 ms`, `+46.0%`).
+- **Full 14-benchmark (`419,314`-image) fixed-candidate acceptance:** cuts harmful word edits vs. `Accept-all` from `490` to `74` (`-84.9%`) on MDiff4STR (`0` per-image diffs vs. Table 2 and Table 3) and from `2,425` to `546` (`-77.5%`) on the PIMNet ONNX port (`99.0%` per-image agreement with Table 2).
+
+See [benchmarks/README.md](benchmarks/README.md) and [benchmarks/results](benchmarks/results) for reproduction commands and raw per-image logs.
+
 ## Tests
 
 ```bash
@@ -75,6 +85,7 @@ The tests cover residue masking, assigned-view readout, simultaneous replacement
 | [examples](examples) | Synthetic acceptance example |
 | [tests](tests) | Unit tests and source checks |
 | [docs](docs) | Backend guides, evaluation, validation, and source provenance |
+| [benchmarks](benchmarks) | End-to-end latency harness, full 14-benchmark acceptance evaluators, and measurement logs |
 | [assets](assets) | Method figure from the paper |
 
 ## Upstream code and license

@@ -32,8 +32,8 @@ data/
 datasets/
 weights/
 checkpoints/
-results/
-logs/
+/results/
+/logs/
 third_party/
 vendor/
 local_checks/

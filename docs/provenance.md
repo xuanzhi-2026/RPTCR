@@ -15,6 +15,6 @@ The two original source locks were independently verified during the method audi
 
 External implementation versions: OpenOCR `0d522801ec6dc1df852c6b6d4ed6a08f5127ed97`; PIMNet `d4b1e39670b1cd7679e6f5a5364a340575d9bc4b`. Obtain their source and checkpoints separately under the upstream licenses; this package grants no additional third-party rights.
 
-The API wrappers and synthetic tests were organized for this package. Packaging did not include training, real-image inference or a new model-checkpoint parity run. The 2026-09-20 documentation edits preserved the MDiff file byte for byte and left PIMNet arithmetic unchanged.
+The API wrappers and synthetic tests were organized for initial packaging without modifying the MDiff file byte for byte or changing PIMNet arithmetic. End-to-end RTX 5090 latency scripts, TensorFlow-to-ONNX parity checks, and full 14-benchmark (`419,314`-image) fixed-candidate acceptance evaluators and logs are provided in [benchmarks](../benchmarks/README.md).
 
 For integration, see the [MDiff4STR guide](mdiff4str.md) and [PIMNet guide](pimnet.md). The [validation record](validation.md) describes the checks performed.
