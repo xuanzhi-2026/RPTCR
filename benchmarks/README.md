@@ -67,10 +67,10 @@ To evaluate Table 3's fixed-candidate acceptance comparison without the 2,000-im
 
 | Model (`N = 419,314`) | Rule | Pooled Acc. (%) | Correct Words | Rescues vs. Native | Harms vs. Native | Net Rescues | Harm Reduction vs. `Accept-all` |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MDiff4STR | Native | 87.0181 | 364,879 | 0 | 0 | 0 | — |
-| MDiff4STR | Accept-all | 87.0660 | 365,080 | 691 | 490 | +201 | — |
-| MDiff4STR | Absolute | 87.0660 | 365,080 | 429 | 228 | +201 | 53.5% |
-| MDiff4STR | Relative (RPTCR) | 87.0768 | 365,125 | 320 | 74 | +246 | **84.9%** |
+| MDiff4STR | Native | 87.0906 | 365,183 | 0 | 0 | 0 | — |
+| MDiff4STR | Accept-all | 87.1385 | 365,384 | 691 | 490 | +201 | — |
+| MDiff4STR | Absolute | 87.1385 | 365,384 | 429 | 228 | +201 | 53.5% |
+| MDiff4STR | Relative (RPTCR) | 87.1492 | 365,429 | 320 | 74 | +246 | **84.9%** |
 | PIMNet (ONNX port) | Native | 46.2553 | 193,955 | 0 | 0 | 0 | — |
 | PIMNet (ONNX port) | Accept-all | 46.5985 | 195,394 | 3,864 | 2,425 | +1,439 | — |
 | PIMNet (ONNX port) | Absolute | 46.7111 | 195,866 | 3,570 | 1,659 | +1,911 | 31.6% |
@@ -78,7 +78,7 @@ To evaluate Table 3's fixed-candidate acceptance comparison without the 2,000-im
 
 **Scripts & complete per-benchmark JSON reports:**
 - Evaluators: [acceptance/eval_mdiff_official14_acceptance.py](acceptance/eval_mdiff_official14_acceptance.py), [acceptance/eval_pimnet_official14_acceptance.py](acceptance/eval_pimnet_official14_acceptance.py), [acceptance/export_pimnet_b64_onnx.py](acceptance/export_pimnet_b64_onnx.py)
-- Reports (including Gate-1 `17,702`-image verification, per-dataset `R/H` counts, macro/pooled metrics, and paired bootstrap 95% CIs): [results/mdiff_official14_acceptance.json](results/mdiff_official14_acceptance.json), [results/pimnet_official14_acceptance.json](results/pimnet_official14_acceptance.json)
+- Reports (including Gate-1 `17,702`-image verification, per-dataset `R/H` counts, macro/pooled metrics, paired bootstrap 95% CIs, and Table 3 `T+K=9` word-edit outcomes): [results/mdiff_official14_acceptance.json](results/mdiff_official14_acceptance.json), [results/pimnet_official14_acceptance.json](results/pimnet_official14_acceptance.json), [results/paired_accuracy_table2.json](results/paired_accuracy_table2.json), [results/table3_word_edit_outcomes.csv](results/table3_word_edit_outcomes.csv)
 
 ## Directory layout
 

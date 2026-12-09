@@ -1,0 +1,6 @@
+model,arm,n,reference_characters,native_distance,revised_distance,changed,rescue,harm,partial_improve,partial_worsen,changed_same_distance
+mdiff,Accept-all,17702,109033,2422,2442,169,22,22,30,41,54
+mdiff,Relative,17702,109033,2422,2419,83,12,2,14,19,36
+mdiff,T9,17702,109033,2422,2471,246,51,55,47,46,47
+pim,Accept-all,17702,109033,17951,18094,2417,181,69,494,676,997
+pim,Relative,17702,109033,17951,17830,1712,136,9,391,400,776

@@ -1,0 +1,100 @@
+{
+  "input_sha256": "fb53f6a8cfdf526130cc1e711ecb5d7461a16ea4da71483f5b3788b6575b3f0c",
+  "seed": 8376,
+  "bootstrap_draws": 50000,
+  "method": "Percentile interval from resampling paired images within each fixed subset, then giving each subset equal weight. No model refitting or threshold selection.",
+  "groups": [
+    {
+      "model": "MDiff4STR",
+      "group": "Union14M",
+      "n": 407235,
+      "native_macro_pct": 88.61207278216392,
+      "revised_macro_pct": 88.74873994560627,
+      "macro_delta_pp": 0.13666716344236238,
+      "paired_ci95_pp": [
+        0.053052177597601224,
+        0.23528989327164196
+      ],
+      "leave_one_subset_out_range_pp": [
+        0.09876541236560399,
+        0.15944502401608943
+      ],
+      "positive_tie_negative": [
+        5,
+        2,
+        0
+      ],
+      "pooled_rescue": 310,
+      "pooled_harm": 71
+    },
+    {
+      "model": "MDiff4STR",
+      "group": "Common",
+      "n": 7247,
+      "native_macro_pct": 97.35351644589663,
+      "revised_macro_pct": 97.35907200145219,
+      "macro_delta_pp": 0.005555555555555556,
+      "paired_ci95_pp": [
+        0.0,
+        0.016666666666666666
+      ],
+      "leave_one_subset_out_range_pp": [
+        0.0,
+        0.006666666666666666
+      ],
+      "positive_tie_negative": [
+        1,
+        5,
+        0
+      ],
+      "pooled_rescue": 1,
+      "pooled_harm": 0
+    },
+    {
+      "model": "PIMNet",
+      "group": "Union14M",
+      "n": 407235,
+      "native_macro_pct": 40.80764030797617,
+      "revised_macro_pct": 41.90966764581253,
+      "macro_delta_pp": 1.102027337836359,
+      "paired_ci95_pp": [
+        0.8451730283628638,
+        1.372289049879741
+      ],
+      "leave_one_subset_out_range_pp": [
+        0.8002616676052018,
+        1.2087826749868158
+      ],
+      "positive_tie_negative": [
+        7,
+        0,
+        0
+      ],
+      "pooled_rescue": 2479,
+      "pooled_harm": 553
+    },
+    {
+      "model": "PIMNet",
+      "group": "Common",
+      "n": 7247,
+      "native_macro_pct": 89.25882402798096,
+      "revised_macro_pct": 89.64815711907389,
+      "macro_delta_pp": 0.3893330910929334,
+      "paired_ci95_pp": [
+        0.19560302696275253,
+        0.6213358408291664
+      ],
+      "leave_one_subset_out_range_pp": [
+        0.3278268870118685,
+        0.4338663759781867
+      ],
+      "positive_tie_negative": [
+        6,
+        0,
+        0
+      ],
+      "pooled_rescue": 24,
+      "pooled_harm": 2
+    }
+  ]
+}
